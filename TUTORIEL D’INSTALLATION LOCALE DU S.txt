@@ -1,0 +1,58 @@
+TUTORIEL D’INSTALLATION LOCALE DU SITE « IKONIK by Ikram »
+==========================================================
+
+Ce fichier explique étape par étape comment installer le site WordPress localement à partir des fichiers fournis.
+
+PRÉREQUIS
+---------
+- Logiciel MAMP ou XAMPP installé (ou tout autre serveur local équivalent)
+- Navigateur web (Chrome, Firefox…)
+- phpMyAdmin ou outil équivalent pour gérer la base de données MySQL
+
+CONTENU DU DOSSIER
+-------------------
+Vous trouverez dans ce fichier ZIP :
+
+1. /ikonik/                → Dossier complet du site WordPress
+2. bd_ikonik.sql           → Fichier de la base de données à importer
+3. tutoriel_installation.txt → Ce tutoriel
+
+ÉTAPES D’INSTALLATION
+---------------------
+
+1. Copier les fichiers
+----------------------
+- Dézippez l’archive téléchargée.
+- Copiez le dossier `ikonik/` dans le dossier `htdocs` de MAMP (ou `www/` de WAMP/XAMPP).
+  Exemple : `C:\MAMP\htdocs\ikonik\`
+
+2. Démarrer les serveurs
+------------------------
+- Lancez MAMP (ou votre logiciel équivalent).
+- Activez les serveurs **Apache** et **MySQL**.
+
+3. Créer la base de données
+---------------------------
+- Ouvrez phpMyAdmin : http://localhost/phpmyadmin
+- Cliquez sur “Nouvelle base de données”.
+- Nommez-la : `bd_ikonik` (respecter ce nom).
+- Cliquez sur “Créer”.
+
+4. Importer la base de données
+------------------------------
+- Toujours dans phpMyAdmin, cliquez sur `bd_ikonik`.
+- Allez dans l’onglet **Importer**.
+- Cliquez sur **Choisir un fichier**, sélectionnez `bd_ikonik.sql`.
+- Laissez les options par défaut et cliquez sur **Exécuter**.
+
+5. Configurer le fichier wp-config.php
+--------------------------------------
+- Ouvrez le dossier `ikonik/`.
+- Recherchez le fichier `wp-config.php`.
+- Si besoin, adaptez les lignes suivantes :
+  
+  ```php
+  define( 'DB_NAME', 'bd_ikonik' );
+  define( 'DB_USER', 'root' );
+  define( 'DB_PASSWORD', '' ); // ou 'root' si vous utilisez MAMP
+  define( 'DB_HOST', 'localhost' );
